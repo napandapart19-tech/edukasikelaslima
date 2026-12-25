@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDU Kelas 5 - Azizs Amrullah</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#87CEEB,#E0F7FF);min-height:100vh;padding:15px}
+.card{background:white;max-width:600px;margin:auto;border-radius:25px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.2);text-align:center}
+h1{color:#FF6B35;margin:5px}
+h2{color:#0077B6}
+.btn{display:block;width:100%;padding:15px;margin:10px 0;border:none;border-radius:15px;background:#FFD93D;font-size:18px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#FFC300}
+.opt{background:#E3F2FD;border:3px solid #90CAF9}
+.benar{background:#C8E6C9!important;border-color:#2E7D32!important}
+.salah{background:#FFCDD2!important;border-color:#C62828!important}
+#skor{font-size:20px;font-weight:bold;color:#FF6B35}
+.footer{margin-top:20px;font-size:13px;color:#555}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="menu">
+<h1>🎮 EDU KELAS 5</h1>
+<h2>Quiz Interaktif Semester 2</h2>
+<p>Tahun Ajaran 2026/2027<br>9 Mata Pelajaran - Belajar Sambil Main!</p>
+<div id="daftar"></div>
+<div class="footer">Developer:<br><b>Azizs Amrullah, S.Pd.</b><br>Guru Kelas 5</div>
+</div>
+
+<div id="quiz" class="hidden">
+<h2 id="judul"></h2>
+<p id="skor">⭐ Skor: 0</p>
+<p id="progres"></p>
+<h3 id="soal"></h3>
+<div id="opsi"></div>
+<p id="feedback" style="font-weight:bold;font-size:18px"></p>
+<button class="btn hidden" id="next" onclick="nextSoal()">Soal Berikutnya ➡️</button>
+<button class="btn" style="background:#eee" onclick="kembali()">🏠 Kembali ke Menu</button>
+</div>
+
+<div id="selesai" class="hidden">
+<h1>🏆 HEBAT!</h1>
+<h2 id="hasil"></h2>
+<p id="bintang" style="font-size:40px"></p>
+<button class="btn" onclick="kembali()">Main Lagi</button>
+<div class="footer">Developer: Azizs Amrullah, S.Pd.</div>
+</div>
+</div>
+
+<script>
+const data={
+"🇮🇩 Pendidikan Pancasila":[
+{q:"Sila ke-3 Pancasila berbunyi...",o:["Ketuhanan Yang Maha Esa","Persatuan Indonesia","Keadilan Sosial"],a:1},
+{q:"Musyawarah adalah pengamalan sila ke...",o:["2","3","4"],a:2},
+{q:"Hak anak di sekolah adalah...",o:["Mendapat pelajaran","Bermain terus","Tidak masuk"],a:0},
+{q:"Gotong royong mencerminkan sila...",o:["1","3","5"],a:1},
+{q:"Bhinneka Tunggal Ika artinya...",o:["Berbeda tapi tetap satu","Sama semua","Berbeda-beda"],a:0}],
+"📚 Bahasa Indonesia":[
+{q:"Ide pokok adalah...",o:["Gagasan utama paragraf","Kalimat terakhir","Judul"],a:0},
+{q:"Sinonim kata 'senang' adalah...",o:["Sedih","Gembira","Marah"],a:1},
+{q:"Teks yang berisi langkah-langkah disebut teks...",o:["Narasi","Prosedur","Deskripsi"],a:1},
+{q:"Antonim kata 'tinggi' adalah...",o:["Rendah","Besar","Panjang"],a:0},
+{q:"Kalimat tanya diakhiri tanda...",o:[".","!","?"],a:2}],
+"🔢 Matematika":[
+{q:"Hasil 3/4 + 1/4 = ...",o:["1","4/8","3/4"],a:0},
+{q:"25 x 4 = ...",o:["80","100","125"],a:1},
+{q:"Luas persegi sisi 6 cm adalah...",o:["12 cm²","24 cm²","36 cm²"],a:2},
+{q:"Bilangan prima terkecil adalah...",o:["1","2","3"],a:1},
+{q:"0,5 sama dengan pecahan...",o:["1/2","1/4","5/100"],a:0}],
+"🌿 IPAS":[
+{q:"Proses tumbuhan membuat makanan disebut...",o:["Respirasi","Fotosintesis","Evaporasi"],a:1},
+{q:"Planet terdekat dari Matahari adalah...",o:["Bumi","Venus","Merkurius"],a:2},
+{q:"Air berubah jadi uap karena...",o:["Didinginkan","Dipanaskan","Dibekukan"],a:1},
+{q:"Hewan pemakan tumbuhan disebut...",o:["Karnivora","Herbivora","Omnivora"],a:1},
+{q:"Sumber energi utama bumi adalah...",o:["Bulan","Matahari","Api"],a:1}],
+"🕌 PAI & Budi Pekerti":[
+{q:"Kitab suci umat Islam adalah...",o:["Injil","Taurat","Al-Qur'an"],a:2},
+{q:"Nabi terakhir adalah...",o:["Nabi Isa","Nabi Muhammad SAW","Nabi Musa"],a:1},
+{q:"Shalat wajib sehari ada... waktu",o:["3","5","7"],a:1},
+{q:"Sikap jujur disebut...",o:["Amanah","Shiddiq","Tabligh"],a:1},
+{q:"Bulan puasa adalah bulan...",o:["Syawal","Ramadhan","Muharram"],a:1}],
+"⚽ PJOK":[
+{q:"Pemanasan sebelum olahraga bertujuan...",o:["Agar lelah","Mencegah cedera","Biar haus"],a:1},
+{q:"Permainan sepak bola dimainkan... orang per tim",o:["5","11","7"],a:1},
+{q:"Gerak dasar lokomotor adalah...",o:["Berlari","Membungkuk","Memutar"],a:0},
+{q:"Makanan sehat mengandung...",o:["Pengawet","Vitamin","Pewarna"],a:1},
+{q:"Renang gaya bebas disebut juga gaya...",o:["Katak","Crawl","Punggung"],a:1}],
+"🎨 Seni & Prakarya":[
+{q:"Warna primer adalah...",o:["Merah Kuning Biru","Hijau Ungu Oranye","Hitam Putih"],a:0},
+{q:"Alat musik yang dipukul adalah...",o:["Gitar","Drum","Suling"],a:1},
+{q:"Tari tradisional dari Jawa Barat adalah...",o:["Saman","Jaipong","Kecak"],a:1},
+{q:"Gambar 2 dimensi memiliki...",o:["Panjang & Lebar","Volume","Ruang"],a:0},
+{q:"Lagu 'Apuse' berasal dari...",o:["Papua","Sumatra","Kalimantan"],a:0}],
+"🇬🇧 Bahasa Inggris":[
+{q:"'Book' artinya...",o:["Meja","Buku","Kursi"],a:1},
+{q:"What is your name? artinya...",o:["Siapa namamu?","Berapa umurmu?","Di mana rumahmu?"],a:0},
+{q:"Cat artinya...",o:["Anjing","Kucing","Burung"],a:1},
+{q:"Monday artinya hari...",o:["Minggu","Senin","Selasa"],a:1},
+{q:"I am a student. Artinya saya seorang...",o:["Guru","Dokter","Siswa"],a:2}],
+"🏠 Bahasa Daerah":[
+{q:"Bahasa Sunda: 'Hatur nuhun' artinya...",o:["Selamat pagi","Terima kasih","Sampai jumpa"],a:1},
+{q:"'Cai' dalam Bahasa Sunda artinya...",o:["Api","Air","Tanah"],a:1},
+{q:"'Wilujeng enjing' artinya...",o:["Selamat pagi","Selamat malam","Selamat siang"],a:0},
+{q:"'Budak' artinya...",o:["Orang tua","Anak","Guru"],a:1},
+{q:"'Sakola' artinya...",o:["Rumah","Pasar","Sekolah"],a:2}]
+};
+
+let mapel,idx,skor;
+const daftar=document.getElementById('daftar');
+Object.keys(data).forEach(m=>{
+ let b=document.createElement('button');b.className='btn';b.innerText=m;
+ b.onclick=()=>mulai(m);daftar.appendChild(b);
+});
+function mulai(m){mapel=m;idx=0;skor=0;
+ document.getElementById('menu').classList.add('hidden');
+ document.getElementById('selesai').classList.add('hidden');
+ document.getElementById('quiz').classList.remove('hidden');
+ document.getElementById('judul').innerText=m; tampil();}
+function tampil(){
+ let s=data[mapel][idx];
+ document.getElementById('skor').innerText='⭐ Skor: '+skor;
+ document.getElementById('progres').innerText='Soal '+(idx+1)+' dari '+data[mapel].length;
+ document.getElementById('soal').innerText=s.q;
+ document.getElementById('feedback').innerText='';
+ document.getElementById('next').classList.add('hidden');
+ let o=document.getElementById('opsi');o.innerHTML='';
+ s.o.forEach((t,i)=>{
+  let b=document.createElement('button');b.className='btn opt';b.innerText=t;
+  b.onclick=()=>{
+   if(i===s.a){b.classList.add('benar');skor+=20;document.getElementById('feedback').innerText='✅ BENAR! Hebat!';}
+   else{b.classList.add('salah');document.getElementById('feedback').innerText='❌ Salah, coba lagi ya!';}
+   document.getElementById('skor').innerText='⭐ Skor: '+skor;
+   document.getElementById('next').classList.remove('hidden');
+   [...o.children].forEach(x=>x.disabled=true);
+  };o.appendChild(b);
+ });
+}
+function nextSoal(){idx++; if(idx<data[mapel].length)tampil(); else selesai();}
+function selesai(){
+ document.getElementById('quiz').classList.add('hidden');
+ document.getElementById('selesai').classList.remove('hidden');
+ document.getElementById('hasil').innerText=mapel+'\nSkor Akhir: '+skor;
+ document.getElementById('bintang').innerText=skor>=80?'⭐⭐⭐':skor>=60?'⭐⭐':'⭐';
+}
+function kembali(){
+ document.getElementById('quiz').classList.add('hidden');
+ document.getElementById('selesai').classList.add('hidden');
+ document.getElementById('menu').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

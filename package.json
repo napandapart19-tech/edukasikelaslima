@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  }
+}
